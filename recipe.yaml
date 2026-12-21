@@ -1,0 +1,47 @@
+schema_version: 1
+
+context:
+  version: "4.4.0"
+
+package:
+  name: django-jazzmin
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-jazzmin/django_jazzmin-${{ version }}.tar.gz
+  sha256: 1a62dece2298c4c843fddc6df9aeae808ce611d3a1fe3852a6121fe46d107144
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.11
+    - hatchling
+    - pip
+  run:
+    - python >=3.11
+    - django >=5.2
+
+tests:
+  - python:
+      imports:
+        - django_jazzmin
+      pip_check: true
+
+about:
+  summary: Drop-in theme for Django admin, built on AdminLTE 4 and Bootstrap 5 to make yo' admin look jazzy
+  license: MIT AND Apache-2.0
+  license_file:
+    - LICENSE
+    - jazzmin/static/vendor/flatpickr/LICENSE.md
+    - jazzmin/static/vendor/tom-select/LICENSE
+  homepage: https://github.com/farridav/django-jazzmin
+  repository: https://github.com/farridav/django-jazzmin
+  documentation: https://django-jazzmin.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - gb119
